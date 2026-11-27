@@ -8,7 +8,7 @@
   const TILE = 256;
   const SOURCES = {
     esri: {
-      name: 'Citra satelit (Esri)',
+      name: 'Satellite imagery (Esri)',
       url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
       attr: 'Citra: Esri, Maxar, Earthstar Geographics',
     },
@@ -64,7 +64,7 @@
       }
     }
     await Promise.all(jobs);
-    if (failed === total) throw new Error('semua tile gagal dimuat');
+    if (failed === total) throw new Error(SB.t ? SB.t('err.tiles') : 'all tiles failed to load');
 
     const out = document.createElement('canvas');
     out.width = out.height = outPx;

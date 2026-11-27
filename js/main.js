@@ -53,7 +53,8 @@
   const img = bctx.createImageData(N, N);
   const prof = $('profile'), pctx = prof.getContext('2d');
   const cbar = $('colorbar'), cctx = cbar.getContext('2d');
-  const fmt = (v, d) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const t = SB.t;
+  const fmt = (v, d) => v.toLocaleString(SB.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
   let cssVars = {};
   function readVars() {
@@ -284,18 +285,18 @@
   function display() {
     if (inv.on) {
       const v = inv.view;
-      if (v === 'model') return { kind: 'topo', arr: h, sh, title: 'Relief basement (model)' };
-      if (v === 'truth') return { kind: 'topo', arr: inv.truth, sh: inv.shTruth, title: 'Relief basement (jawaban)' };
+      if (v === 'model') return { kind: 'topo', arr: h, sh, title: t('lg.model') };
+      if (v === 'truth') return { kind: 'topo', arr: inv.truth, sh: inv.shTruth, title: t('lg.truth') };
       const f = { obs: inv.obs, pred: inv.pred, resid: inv.resid, error: inv.err }[v];
       if (!f) return null;
       const s = v === 'resid' ? inv.residScale : v === 'error' ? inv.errScale : inv.scale;
-      const title = { obs: 'Data Δg terukur', pred: 'Δg prediksi model', resid: 'Residu (data − model)', error: 'Galat (model − jawaban)' }[v];
+      const title = t('lg.' + v);
       return { kind: 'div', arr: f, s, unit: v === 'error' ? 'm' : 'mGal', title, sh: flatSh };
     }
-    if (state.mode === 'topo') return { kind: 'topo', arr: h, sh, title: 'Elevasi' };
+    if (state.mode === 'topo') return { kind: 'topo', arr: h, sh, title: t('lg.elev') };
     const cf = currentField();
     if (!cf) return null;
-    return { kind: 'div', arr: cf.f, s: cf.s, unit: cf.unit, sh, title: state.mode === 'grav' ? 'Anomali gravitasi Δg' : 'Anomali magnetik ΔT' };
+    return { kind: 'div', arr: cf.f, s: cf.s, unit: cf.unit, sh, title: state.mode === 'grav' ? t('lg.grav') : t('lg.mag') };
   }
   let dispKind = 'topo';
 
@@ -528,46 +529,46 @@
     const i = y * N + x;
     if (state.loc) {
       const p = cellLatLon(x, y);
-      $('ro-pos-k').textContent = 'Lintang, bujur';
+      $('ro-pos-k').textContent = t('ro.latlon');
       $('ro-pos').textContent = `${fmt(p.lat, 4)}°, ${fmt(p.lon, 4)}°`;
     } else {
-      $('ro-pos-k').textContent = 'Posisi (x, y)';
+      $('ro-pos-k').textContent = t('ro.pos');
       $('ro-pos').textContent = `${fmt(((x + 0.5) * DX) / 1000, 2)} , ${fmt(((N - y - 0.5) * DX) / 1000, 2)} km`;
     }
     if (inv.on) {
-      $('ro-h-k').textContent = 'Kedalaman basement';
-      $('ro-w-k').textContent = 'Residu';
-      $('ro-g-k').textContent = 'Δg data';
-      $('ro-t-k').textContent = 'Δg model';
-      $('ro-vol-k').textContent = inv.revealed ? 'Kedalaman sebenarnya' : '';
+      $('ro-h-k').textContent = t('ro.bdepth');
+      $('ro-w-k').textContent = t('ro.resid');
+      $('ro-g-k').textContent = t('ro.gdata');
+      $('ro-t-k').textContent = t('ro.gmodel');
+      $('ro-vol-k').textContent = inv.revealed ? t('ro.tdepth') : '';
       $('ro-h').textContent = fmt(inv.zobs - h[i], 0) + ' m';
       $('ro-w').textContent = inv.resid ? fmt(inv.resid[i], 2) + ' mGal' : '…';
       $('ro-g').textContent = fmt(inv.obs[i], 2) + ' mGal';
       $('ro-t').textContent = inv.pred ? fmt(inv.pred[i], 2) + ' mGal' : '…';
       $('ro-vol').textContent = inv.revealed ? fmt(inv.zobs - inv.truth[i], 0) + ' m' : '';
     } else {
-      $('ro-h-k').textContent = 'Elevasi';
-      $('ro-w-k').textContent = 'Kedalaman air';
+      $('ro-h-k').textContent = t('ro.elev');
+      $('ro-w-k').textContent = t('ro.wdepth');
       $('ro-g-k').textContent = 'Δg';
       $('ro-t-k').textContent = 'ΔT';
-      $('ro-vol-k').textContent = 'Volume air';
+      $('ro-vol-k').textContent = t('ro.vol');
       $('ro-h').textContent = fmt(h[i], 0) + ' m';
-      $('ro-w').textContent = mask[i] ? `laut, ${fmt(water.w[i], 0)} m` : water.w[i] > 0.3 ? fmt(water.w[i], 1) + ' m' : '–';
+      $('ro-w').textContent = mask[i] ? t('ro.sea', { v: fmt(water.w[i], 0) }) : water.w[i] > 0.3 ? fmt(water.w[i], 1) + ' m' : '–';
       $('ro-g').textContent = fields ? fmt(fields.g[i], 2) + ' mGal' : '…';
       $('ro-t').textContent = fields ? fmt(fields.T[i], 1) + ' nT' : '…';
-      $('ro-vol').textContent = fmt(water.volume(mask) / 1e6, 1) + ' juta m³';
+      $('ro-vol').textContent = t('ro.mm3', { v: fmt(water.volume(mask) / 1e6, 1) });
     }
     $('profile-y').textContent = state.loc
-      ? `lintang ${fmt(cellLatLon(0, state.row).lat, 4)}°`
+      ? t('prof.lat', { v: fmt(cellLatLon(0, state.row).lat, 4) })
       : `y = ${fmt(((N - state.row - 0.5) * DX) / 1000, 2)} km`;
     if (inv.on) {
-      $('pk-ground').textContent = 'Basement model';
-      $('pk-water').textContent = inv.revealed ? 'Jawaban (garis putus)' : 'Sedimen';
-      $('pk-g').textContent = `Δg data (±${fmt(inv.scale, 1)} mGal)`;
-      $('pk-t').textContent = 'Δg model';
+      $('pk-ground').textContent = t('pk.basement');
+      $('pk-water').textContent = inv.revealed ? t('pk.truth') : t('pk.sediment');
+      $('pk-g').textContent = t('pk.gdata', { v: fmt(inv.scale, 1) });
+      $('pk-t').textContent = t('pk.gmodel');
     } else {
-      $('pk-ground').textContent = 'Tanah';
-      $('pk-water').textContent = 'Air';
+      $('pk-ground').textContent = t('pk.ground');
+      $('pk-water').textContent = t('pk.water');
       $('pk-g').textContent = `Δg (±${fmt(scaleG, scaleG < 10 ? 1 : 0)} mGal)`;
       $('pk-t').textContent = `ΔT (±${fmt(scaleT, scaleT < 10 ? 1 : 0)} nT)`;
     }
@@ -651,18 +652,15 @@
   }
 
   // ---------- DEM & lokasi ----------
-  function setStatus(msg, kind) {
-    const el = $('dem-status');
-    el.textContent = msg;
-    el.dataset.kind = kind || '';
-  }
+  // fn builds the message, so it can be re-rendered when the language changes.
+  function setStatus(fn, kind) { SB.say('dem-status', fn, kind); }
 
   function syncParamInputs() {
     document.querySelectorAll('#params input').forEach((el) => { el.value = params[el.name]; });
   }
 
   function updateLocationUI() {
-    $('hud-loc').textContent = state.loc ? state.loc.name : 'Medan buatan';
+    $('hud-loc').textContent = inv.on ? t('hud.hidden') : state.loc ? state.loc.name : t('hud.synthetic');
     updateOverlayUI();
   }
 
@@ -676,13 +674,13 @@
     });
     $('basemap-src').disabled = !has;
     $('ov').disabled = !has || state.overlay === 'off';
-    $('ov-label').textContent = state.overlay === 'split' ? 'Posisi garis belah' : 'Kepekatan';
+    $('ov-label').textContent = state.overlay === 'split' ? t('ov.splitpos') : t('ov.opacity');
     $('ov').value = Math.round((state.overlay === 'split' ? state.split : state.ovOpacity) * 100);
     $('o-ov').textContent = $('ov').value + '%';
     const show = has && state.overlay !== 'off' && basemap;
     $('map-attr').textContent = show ? basemap.attr : '';
     $('map-attr').hidden = !show;
-    if (!has) $('bm-status').textContent = 'Muat DEM lokasi nyata dulu untuk membandingkan dengan peta aslinya.';
+    if (!has) SB.say('bm-status', () => t('bm.need'));
   }
 
   async function ensureBasemap() {
@@ -692,17 +690,17 @@
     const token = ++bmToken;
     basemap = null; basemapKey = key;
     updateOverlayUI();
-    $('bm-status').textContent = 'Mengunduh peta…';
+    SB.say('bm-status', () => t('bm.busy'));
     try {
       const r = await SB.basemap.load(state.bmSrc, state.loc.lat, state.loc.lon, SIZE_KM * 1000, 1024,
-        (k, t) => { if (token === bmToken) $('bm-status').textContent = `Mengunduh peta ${k}/${t}…`; });
+        (k, n) => { if (token === bmToken) SB.say('bm-status', () => t('bm.tile', { k, t: n })); });
       if (token !== bmToken) return;
       basemap = r;
-      $('bm-status').textContent = r.failed ? `${r.failed} tile gagal dimuat.` : '';
+      SB.say('bm-status', r.failed ? () => t('bm.failed', { n: r.failed }) : null);
     } catch (e) {
       if (token !== bmToken) return;
       basemapKey = '';
-      $('bm-status').textContent = `Gagal memuat peta (${e.message}).`;
+      SB.say('bm-status', () => t('bm.fail', { msg: e.message }));
     }
     updateOverlayUI();
   }
@@ -721,25 +719,26 @@
   async function loadDEM(lat, lon, name) {
     if (demBusy) return;
     if (!(lat >= -85 && lat <= 85 && lon >= -180 && lon <= 180)) {
-      setStatus('Koordinat tidak valid. Lintang −85…85, bujur −180…180.', 'error');
+      setStatus(() => t('dem.invalid'), 'error');
       return;
     }
     demBusy = true;
     $('btn-dem').disabled = true;
-    setStatus('Mengunduh data elevasi…', 'busy');
+    setStatus(() => t('dem.busy'), 'busy');
     try {
-      const dem = await SB.dem.load(lat, lon, SIZE_KM * 1000, N, (k, t) => setStatus(`Mengunduh tile ${k}/${t}…`, 'busy'));
+      const dem = await SB.dem.load(lat, lon, SIZE_KM * 1000, N, (k, n) => setStatus(() => t('dem.tile', { k, t: n }), 'busy'));
       if (inv.on) stopInversion();
       h.set(dem);
       water.clear();
       state.loc = { name: name || `${fmt(lat, 3)}°, ${fmt(lon, 3)}°`, lat, lon };
-      let geo = '';
+      let geo = () => '';
       if (state.autoGeo) {
         const g = SB.dem.dipole(lat, lon);
         params.inc = Math.round(g.inc * 10) / 10;
         params.dec = Math.round(g.dec * 10) / 10;
         syncParamInputs();
-        geo = ` I ≈ ${fmt(params.inc, 1)}°, D ≈ ${fmt(params.dec, 1)}° (dipol miring).`;
+        const inc = params.inc, dec = params.dec;
+        geo = () => t('dem.geo', { inc: fmt(inc, 1), dec: fmt(dec, 1) });
       }
       let lo = Infinity, hi = -Infinity;
       for (let i = 0; i < h.length; i++) { if (h[i] < lo) lo = h[i]; if (h[i] > hi) hi = h[i]; }
@@ -748,9 +747,10 @@
       ensureBasemap();
       terrainDirty = true;
       history.replaceState(null, '', `#lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`);
-      setStatus(`${state.loc.name}: elevasi ${fmt(lo, 0)} sampai ${fmt(hi, 0)} m.${geo}`, 'ok');
+      const nm = state.loc.name;
+      setStatus(() => t('dem.ok', { name: nm, lo: fmt(lo, 0), hi: fmt(hi, 0) }) + geo(), 'ok');
     } catch (e) {
-      setStatus(`Gagal memuat DEM (${e.message}). Periksa koneksi internet.`, 'error');
+      setStatus(() => t('dem.fail', { msg: e.message }), 'error');
     } finally {
       demBusy = false;
       $('btn-dem').disabled = false;
@@ -806,9 +806,8 @@
     state.sea = false; state.overlay = 'off';
     maxElev = inv.zobs;
     terrainDirty = true; fieldsDirty = true; baseDirty = true; ovlDirty = true;
-    $('inv-status').textContent =
-      `Δρ basement − sedimen sebenarnya ${inv.drhoTrue} kg/m³ dan kedalaman rata-rata basement ` +
-      `${fmt(inv.zobs - inv.zref, 0)} m dianggap diketahui (misalnya dari data sumur).`;
+    const depth = inv.zobs - inv.zref;
+    SB.say('inv-status', () => t('inv.st.start', { drho: inv.drhoTrue, depth: fmt(depth, 0) }));
     updateInvUI();
     drawColorbar();
   }
@@ -844,9 +843,11 @@
     terrainDirty = true;
     if (change < 0.5 || inv.iter >= 40) {
       inv.running = false;
-      $('inv-status').textContent = `Inversi berhenti setelah ${inv.iter} iterasi (perubahan terakhir ${fmt(change, 1)} m).`;
+      const n = inv.iter;
+      SB.say('inv-status', () => t('inv.st.stop', { n, c: fmt(change, 1) }));
     } else {
-      $('inv-status').textContent = `Iterasi ${inv.iter}: perubahan model ${fmt(change, 1)} m…`;
+      const n = inv.iter;
+      SB.say('inv-status', () => t('inv.st.iter', { n, c: fmt(change, 1) }));
     }
     updateInvUI();
   }
@@ -857,7 +858,7 @@
     $('inv-sig').textContent = fmt(inv.noise, 2) + ' mGal';
     $('inv-iter').textContent = String(inv.iter);
     const fit = inv.noise > 0 ? inv.rms / inv.noise : null;
-    $('inv-fit').textContent = fit === null ? '–' : fit < 1.2 ? 'sesuai derau ✓' : fit < 3 ? 'mendekati' : 'belum cocok';
+    $('inv-fit').textContent = fit === null ? '–' : fit < 1.2 ? t('inv.fit.ok') : fit < 3 ? t('inv.fit.near') : t('inv.fit.no');
     if (inv.revealed) {
       $('inv-err').textContent = `${fmt(inv.rmsErr, 0)} m · r = ${fmt(inv.corr, 2)}`;
     }
@@ -872,12 +873,12 @@
       b.classList.toggle('on', b.dataset.v === inv.view);
       b.setAttribute('aria-pressed', b.dataset.v === inv.view);
     });
-    $('btn-inv-auto').textContent = inv.running ? 'Jeda' : 'Inversi otomatis';
+    $('btn-inv-auto').textContent = inv.running ? t('inv.pause') : t('inv.auto');
     $('btn-inv-reveal').disabled = inv.revealed;
     document.querySelectorAll('#mode button').forEach((b) => { b.disabled = inv.on; });
-    $('hud-mode').textContent = inv.on ? `Inversi · ${SB.inversion.SCENARIOS[inv.kind].name.split(' (')[0]}` :
-      { topo: 'Topografi', grav: 'Gravitasi', mag: 'Magnetik' }[state.mode];
-    $('hud-loc').textContent = inv.on ? 'Basement tersembunyi' : state.loc ? state.loc.name : 'Medan buatan';
+    $('hud-mode').textContent = inv.on ? t('hud.inv', { name: t('scn.' + inv.kind).split(' (')[0] }) :
+      t('mode.' + state.mode);
+    $('hud-loc').textContent = inv.on ? t('hud.hidden') : state.loc ? state.loc.name : t('hud.synthetic');
     $('hud').classList.toggle('show-z', !inv.on && state.mode !== 'topo');
     updateInvStats();
   }
@@ -895,7 +896,7 @@
   $('btn-inv-reset').addEventListener('click', () => {
     inv.running = false; inv.iter = 0; inv.modelEdited = true;
     h.fill(inv.zref); terrainDirty = true;
-    $('inv-status').textContent = 'Model dikembalikan ke basement datar.';
+    SB.say('inv-status', () => t('inv.st.reset'));
     updateInvUI();
   });
   $('btn-inv-reveal').addEventListener('click', () => {
@@ -904,7 +905,8 @@
     SB.render.shade(inv.truth, N, DX, 3, inv.shTruth);
     fieldsDirty = true;
     setInvView('error');
-    $('inv-status').textContent = `Jawaban: ${SB.inversion.SCENARIOS[inv.kind].name}. Galat dihitung terhadap relief sebenarnya.`;
+    const kind = inv.kind;
+    SB.say('inv-status', () => t('inv.st.reveal', { name: t('scn.' + kind) }));
   });
   document.querySelectorAll('#inv-view button, #inv-view2 button').forEach((b) =>
     b.addEventListener('click', () => setInvView(b.dataset.v)));
@@ -939,7 +941,7 @@
       b.classList.toggle('on', b.dataset.mode === m);
       b.setAttribute('aria-pressed', b.dataset.mode === m);
     });
-    $('hud-mode').textContent = { topo: 'Topografi', grav: 'Gravitasi', mag: 'Magnetik' }[m];
+    $('hud-mode').textContent = t('mode.' + m);
     $('hud').classList.toggle('show-z', m !== 'topo');
     baseDirty = true; anomContourDirty = true; topoContourDirty = true; ovlDirty = true;
     drawColorbar();
@@ -999,6 +1001,15 @@
     else if (e.key === 'g' || e.key === 'G') setMode('grav');
     else if (e.key === 'm' || e.key === 'M') setMode('mag');
     else if (e.key === 'r' || e.key === 'R') { const c = $('chk-rain'); c.checked = !c.checked; state.rain = c.checked; }
+  });
+
+  // Re-render dynamic text when the language changes.
+  SB.i18n.onChange(() => {
+    updateInvUI();
+    updateLocationUI();
+    drawColorbar();
+    updateReadout();
+    ['size', 'strength', 'sea', 'inv-noise', 'inv-drho', 'inv-lam'].forEach((id) => $(id).dispatchEvent(new Event('input')));
   });
 
   // ---------- Mulai ----------

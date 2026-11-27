@@ -1,154 +1,153 @@
-# Sandbox Virtual
+# Virtual Geophysics Sandbox
 
-> **🌋 Coba langsung:** `https://ybtiwatu.github.io/sandbox-virtual/` · contoh lokasi: [Bromo–Tengger](https://ybtiwatu.github.io/sandbox-virtual/#lat=-7.942&lon=112.953)
+🇬🇧 **English** · 🇮🇩 [Bahasa Indonesia](README.id.md)
 
-<!-- Ganti dua baris di bawah dengan screenshot sendiri: docs/topografi.png dan docs/gravitasi.png -->
-<!-- ![Topografi Bromo–Tengger](docs/topografi.png) ![Anomali gravitasi](docs/gravitasi.png) -->
+> **🌋 Try it live:** [ybtiwatu.github.io/sandbox-virtual](https://ybtiwatu.github.io/sandbox-virtual/) · example location: [Bromo–Tengger](https://ybtiwatu.github.io/sandbox-virtual/#lat=-7.942&lon=112.953)
 
-**English summary.** A browser-based virtual sandbox for potential-field geophysics. Sculpt a 20 × 20 km terrain (or load real SRTM/ETOPO1 elevation for any location, e.g. Bromo, Merapi, Krakatau), let water flow and pool, and watch the resulting **gravity (Δg) and total-field magnetic (ΔT) anomalies** update in real time. Forward modelling uses Parker's FFT series and the Poisson relation; a built-in **gravity inversion challenge** (Parker–Oldenburg) demonstrates resolution limits and non-uniqueness. Pure JavaScript, no build step, validated against analytic and real-world benchmarks (see *Validasi* below).
+<!-- ![Bromo–Tengger topography](docs/topografi.png) ![Gravity anomaly](docs/gravitasi.png) -->
 
----
+A virtual sandbox in the browser. Sculpt a 20 × 20 km terrain, let water flow, and watch the **gravity and magnetic anomalies** that terrain produces, recomputed every time the terrain changes.
 
-Kotak pasir virtual di browser. Bentuk medan seluas 20 × 20 km, alirkan air, lalu lihat **anomali gravitasi dan magnetik** yang dihasilkan medan itu, dihitung ulang setiap kali medan berubah.
+Inspired by the *AR Sandbox* (a sandbox with a depth sensor and projector), but all of the hardware is replaced by physical models and numerical methods. What a regular AR Sandbox doesn't have: a **potential-field geophysics** layer.
 
-Terinspirasi dari *AR Sandbox* (kotak pasir dengan sensor kedalaman dan proyektor), tapi seluruh perangkat kerasnya diganti model fisika dan metode numerik. Tambahan yang tidak ada di AR Sandbox biasa: lapisan **geofisika medan potensial**.
+## Features
 
-## Fitur
+- **Sculpt terrain**: raise, dig, and smooth with a Gaussian brush. Works with mouse and touch.
+- **Sand landslides**: slopes steeper than the 35° angle of repose collapse automatically.
+- **Water flow**: pour water or turn on rain. Water flows, pools, and forms lakes.
+- **Three views**: topography (hypsometric tint + hillshade + contours), gravity anomaly Δg (mGal), and total-field magnetic anomaly ΔT (nT).
+- **West–east profile** that follows the cursor: ground, water, Δg, and ΔT in one plot.
+- **Adjustable physical parameters**: ρ, χ, F, inclination, declination, and survey-plane height. Includes an East Java geomagnetic preset.
+- **Real DEM**: load real 20 × 20 km terrain at any coordinates or from presets such as Bromo, Semeru, Kelud, Ijen, Merapi, Anak Krakatau, and more. Land from SRTM (~38 m), bathymetry from ETOPO1. The cursor shows latitude/longitude.
+- **Sea**: adjustable sea level (−200 to +400 m) to simulate sea-level rise. Low areas connected to the sea flood, rivers reach the sea, and seawater mass is included in Δg.
+- **Compare with real maps**: satellite imagery (Esri), OpenStreetMap, or OpenTopoMap, as a transparent overlay or a left–right split, on the same 20 × 20 km box as the DEM.
+- **Gravity inversion challenge**: a basement surface (basin, graben/normal faults, intrusive dome, or random relief) is hidden beneath sediment, and all you see is noisy Δg data. Guess its shape with the brush while watching the residual, or run the automatic Parker–Oldenburg inversion. Change the assumed Δρ and the filter to see non-uniqueness, then reveal the answer to see the error and score.
+- **Automatic geomagnetic field**: I and D are estimated from the location (IGRF 2025 tilted dipole).
+- **Bilingual**: EN / ID toggle in the top-right corner, or add `?lang=id` to the link.
+- **Shareable links**: `index.html#lat=-7.942&lon=112.953` opens that location directly.
 
-- **Membentuk medan**: tinggikan, gali, haluskan, dengan kuas Gaussian. Bisa pakai mouse maupun layar sentuh.
-- **Longsoran pasir**: lereng yang lebih curam dari sudut diam 35° otomatis runtuh.
-- **Aliran air**: tuang air atau nyalakan hujan. Air mengalir, menggenang, dan membentuk danau.
-- **Tiga tampilan**: topografi (hipsometrik + hillshade + kontur), anomali gravitasi Δg (mGal), dan anomali magnetik total-field ΔT (nT).
-- **Profil barat–timur** yang mengikuti kursor: tanah, air, Δg, dan ΔT dalam satu grafik.
-- **Parameter fisik yang bisa diatur**: ρ, χ, F, inklinasi, deklinasi, dan ketinggian bidang ukur. Tersedia preset medan geomagnet Jawa Timur.
-- **DEM nyata**: muat medan asli 20 × 20 km dari koordinat mana pun (lintang/bujur) atau dari preset seperti Bromo, Semeru, Kelud, Ijen, Merapi, Anak Krakatau, dan lainnya. Daratan dari SRTM (~38 m), batimetri dari ETOPO1. Kursor menampilkan lintang/bujur.
-- **Laut**: muka laut bisa diatur (−200 sampai +400 m) untuk mensimulasikan kenaikan muka laut. Daerah rendah yang terhubung ke laut tergenang, sungai bermuara ke laut, dan massa air laut ikut dihitung di Δg.
-- **Bandingkan dengan peta asli**: citra satelit (Esri), OpenStreetMap, atau OpenTopoMap, ditumpuk transparan (*Tumpang*) atau dibelah kiri–kanan (*Belah*), memakai kotak 20 × 20 km yang sama dengan DEM.
-- **Tantangan inversi gravitasi**: ada basement tersembunyi (cekungan, graben/sesar normal, kubah intrusi, atau relief acak) di bawah sedimen, dan yang terlihat hanya data Δg berderau. Tebak bentuknya dengan kuas sambil melihat residu, atau jalankan inversi otomatis Parker–Oldenburg. Ubah Δρ asumsi dan filter untuk melihat non-keunikan, lalu ungkap jawaban untuk melihat galat dan skor.
-- **Geomagnet otomatis**: I dan D diperkirakan dari lokasi (dipol miring IGRF 2025).
-- **Tautan berbagi**: `index.html#lat=-7.942&lon=112.953` langsung membuka lokasi itu.
+## Physics & numerical methods
 
-## Fisika & metode numerik
-
-| Komponen | Model |
+| Component | Model |
 |---|---|
-| Medan | Grid elevasi 256 × 256, Δx ≈ 78 m |
-| Longsor | Automata seluler: massa pindah bila Δh > tan(35°)·Δx |
-| Air | *Virtual pipe model* (O'Brien & Hodgins 1995; Mei dkk. 2007), pendekatan persamaan air dangkal yang kekal volume |
-| Gravitasi | Deret Parker (1973), 4 suku, via FFT 2D |
-| Magnetik | Magnetisasi induksi M = χF/μ₀, relasi Poisson di domain bilangan gelombang (Blakely 1995) |
-| Kontur | *Marching squares* dengan penanganan titik pelana |
-| DEM | Tile Terrarium zoom 12 (darat) + zoom 10 (batimetri), dimosaik, di-resample bilinear ke grid lokal |
-| Laut | Flood-fill dari tepi peta (sel < muka laut). Muka air tetap sebagai syarat batas Dirichlet |
-| Massa air laut | Topografi setara-batuan h + (ρ_laut/ρ)·d untuk Δg; air laut tidak magnetik untuk ΔT |
-| Inversi | Parker–Oldenburg (Oldenburg 1974), filter low-pass kosinus, redaman ω = 0,5, grid 128² dipadding cermin |
-| Geomagnet | Dipol miring: tan I = 2 tan φ_m, D = azimut ke kutub geomagnet (80,8°LU, 72,7°BB) |
+| Terrain | 256 × 256 elevation grid, Δx ≈ 78 m |
+| Landslides | Cellular automaton: mass moves when Δh > tan(35°)·Δx |
+| Water | *Virtual pipe model* (O'Brien & Hodgins 1995; Mei et al. 2007), a volume-conserving shallow-water approximation |
+| Gravity | Parker (1973) series, 4 terms, via 2D FFT |
+| Magnetics | Induced magnetisation M = χF/μ₀, Poisson relation in the wavenumber domain (Blakely 1995) |
+| Contours | *Marching squares* with saddle-point handling |
+| DEM | Terrarium tiles at zoom 12 (land) + zoom 10 (bathymetry), mosaicked, bilinearly resampled to the local grid |
+| Sea | Flood fill from the map edge (cells < sea level). Fixed water surface as a Dirichlet boundary condition |
+| Seawater mass | Rock-equivalent topography h + (ρ_sea/ρ)·d for Δg; seawater is non-magnetic for ΔT |
+| Inversion | Parker–Oldenburg (Oldenburg 1974), cosine low-pass filter, damping ω = 0.5, 128² grid with mirror padding |
+| Geomagnetic field | Tilted dipole: tan I = 2 tan φ_m, D = azimuth to the geomagnetic pole (80.8°N, 72.7°W) |
 
-**Gravitasi**, dengan h′ = h − h̄ dan d = jarak bidang ukur ke h̄:
+**Gravity**, with h′ = h − h̄ and d = distance from the survey plane to h̄:
 
 ```
 F[Δg](k) = 2πGρ · e^(−|k|d) · Σₙ |k|^(n−1)/n! · F[h′ⁿ](k),   n = 1..4
 ```
 
-**Magnetik**:
+**Magnetics**:
 
 ```
 F[ΔT](k) = (χF/4π) · Θ² · |k| · F[Δg](k)/(Gρ)
-Θ = sin I + i·cos I·(cos D·k_utara + sin D·k_timur)/|k|
+Θ = sin I + i·cos I·(cos D·k_north + sin D·k_east)/|k|
 ```
 
-Bidang ukur diletakkan di atas puncak tertinggi, seperti survei udara pada ketinggian konstan, supaya deret Parker konvergen.
+The survey plane is placed above the highest peak, like an airborne survey at constant altitude, so the Parker series converges.
 
-### Validasi
+### Validation
 
-| Uji | Hasil |
+| Test | Result |
 |---|---|
-| Plateau 100 m vs. slab Bouguer analitik 2πGρh | 11,06 vs. 11,20 mGal |
-| Bukit di kutub (I = 90°) | ΔT positif tepat di atas bukit |
-| I = ±45° | Pasangan positif–negatif bergeser ke arah yang benar |
-| Ekuator (I = 0°) | ΔT negatif di atas bukit (*equatorial low*) |
-| Kekekalan volume air (600 langkah) | Selisih 0,0003% |
-| DEM Bromo–Tengger: puncak Penanjakan | 2.732 m (aslinya sekitar 2.770 m) |
-| Dipol miring di Bromo vs. IGRF penuh | I −31,6° / D 0,9° vs. sekitar −31,5° / 0,9° |
-| Pantai Malang Selatan, muka laut +50 m | Laut 29,5% → 44,4% area |
-| Efek massa air laut pada Δg lepas pantai | −28,5 → −23,6 mGal |
+| 100 m plateau vs. analytic Bouguer slab 2πGρh | 11.06 vs. 11.20 mGal |
+| Hill at the pole (I = 90°) | Positive ΔT directly above the hill |
+| I = ±45° | Positive–negative pair shifts in the correct direction |
+| Equator (I = 0°) | Negative ΔT above the hill (*equatorial low*) |
+| Water volume conservation (600 steps) | 0.0003% difference |
+| Bromo–Tengger DEM: Penanjakan summit | 2,732 m (actual ≈ 2,770 m) |
+| Tilted dipole at Bromo vs. full IGRF | I −31.6° / D 0.9° vs. ≈ −31.5° / 0.9° |
+| South Malang coast, sea level +50 m | Sea 29.5% → 44.4% of area |
+| Seawater mass effect on offshore Δg | −28.5 → −23.6 mGal |
 
-### Inversi Parker–Oldenburg
+### Parker–Oldenburg inversion
 
-Relief antarmuka h′ (rata-rata nol, positif ke atas) dicari dengan iterasi:
+The interface relief h′ (zero mean, positive up) is found iteratively:
 
 ```
 F[h′] = B(k) · ( F[Δg]·e^(|k|d) / (2πGΔρ) − Σₙ₌₂..₄ |k|^(n−1)/n! · F[h′ⁿ] )
-h′ ← h′ + ω·(h′_baru − h′),   ω = 0,5
+h′ ← h′ + ω·(h′_new − h′),   ω = 0.5
 ```
 
-B(k) adalah filter low-pass kosinus dengan panjang gelombang minimum λ, untuk menahan penguatan derau oleh e^(|k|d). Tanpa redaman ω, iterasi titik-tetap ini divergen untuk relief yang mencapai sekitar 40% kedalaman (misalnya kubah dangkal).
+B(k) is a cosine low-pass filter with minimum wavelength λ, which suppresses noise amplification by e^(|k|d). Without the damping ω, this fixed-point iteration diverges for relief reaching about 40% of the depth (e.g. a shallow dome).
 
-Hasil uji pemulihan (derau σ = 0,2 mGal, Δρ = 400 kg/m³, λ = 3 km):
+Recovery tests (noise σ = 0.2 mGal, Δρ = 400 kg/m³, λ = 3 km):
 
-| Skenario | Iterasi | Galat RMS | Korelasi | Residu |
+| Scenario | Iterations | RMS error | Correlation | Residual |
 |---|---|---|---|---|
-| Cekungan | 6 | 6 m | 1,00 | 0,20 mGal |
-| Kubah intrusi | 9 | 11 m | 1,00 | 0,20 mGal |
-| Relief acak | 9 | 24 m | – | 0,20 mGal |
-| Graben | 13 | 68–75 m | 0,97 | 0,20 mGal |
+| Basin | 6 | 6 m | 1.00 | 0.20 mGal |
+| Intrusive dome | 9 | 11 m | 1.00 | 0.20 mGal |
+| Random relief | 9 | 24 m | – | 0.20 mGal |
+| Graben | 13 | 68–75 m | 0.97 | 0.20 mGal |
 
-Galat graben lebih besar karena tepi sesar yang tajam tidak bisa dipulihkan setelah filter λ = 3 km. Ini batas resolusi, bukan bug.
+The graben error is larger because sharp fault edges cannot be recovered after a λ = 3 km filter. That is a resolution limit, not a bug.
 
-**Non-keunikan**: untuk data cekungan yang sama (relief sebenarnya 1.015 m), Δρ asumsi 250, 400, dan 600 kg/m³ menghasilkan relief 1.825, 1.007, dan 645 m. Ketiganya sama-sama cocok dengan data sampai tingkat derau (0,20 mGal).
+**Non-uniqueness**: for the same basin data (true relief 1,015 m), assumed Δρ of 250, 400, and 600 kg/m³ gives relief of 1,825, 1,007, and 645 m. All three fit the data equally well, down to the noise level (0.20 mGal).
 
-### Optimasi
+### Optimisation
 
-- Dua FFT real dikemas dalam satu FFT kompleks, dan Δg serta ΔT dibalik bersama dalam satu IFFT. Hasilnya, satu update hanya butuh 3 FFT, bukan 6.
-- Medan potensial dihitung di grid 128² lalu di-upsample. Di ketinggian bidang ukur, gelombang pendek sudah teredam oleh e^(−|k|d).
-- Simulasi air hanya menghitung kotak pembatas area yang basah (laut dikecualikan karena muka airnya tetap).
-- Padding cermin 128 → 256 sebelum FFT mengurangi efek tepi. Saat menggambar dipakai pratinjau cepat tanpa padding, lalu hitungan penuh dijalankan begitu kuas dilepas.
-- Longsor hanya dihitung di sekitar area yang baru diubah, supaya tebing asli DEM tidak ikut runtuh.
-- Kontur di-cache di canvas terpisah dan hanya digambar ulang bila berubah.
+- Two real FFTs are packed into one complex FFT, and Δg and ΔT are inverted together in one IFFT, so an update needs 3 FFTs instead of 6.
+- Potential fields are computed on a 128² grid and upsampled. At survey-plane height, short wavelengths are already damped by e^(−|k|d).
+- The water simulation only processes the bounding box of wet cells (the sea is excluded because its surface is fixed).
+- Mirror padding 128 → 256 before the FFT reduces edge effects. While drawing, a fast unpadded preview is used, and the full computation runs as soon as the brush is released.
+- Landslides are only computed around recently edited areas, so real DEM cliffs don't collapse.
+- Contours are cached on a separate canvas and only redrawn when they change.
 
-### Batasan
+### Limitations
 
-- Padding cermin mengurangi efek tepi FFT tapi tidak menghilangkannya.
-- Massa air danau dan magnetisasi remanen tidak dihitung.
-- Batimetri ETOPO1 kasar (~150 m), dan F tidak dihitung dari lokasi (perlu diisi manual).
-- Mode DEM butuh internet; medan buatan tetap jalan offline.
-- Densitas dan suseptibilitas dianggap seragam.
+- Mirror padding reduces FFT edge effects but does not remove them.
+- Lake water mass and remanent magnetisation are not modelled.
+- ETOPO1 bathymetry is coarse (~150 m), and F is not computed from the location (it must be entered manually).
+- DEM mode needs an internet connection; synthetic terrain works offline.
+- Density and susceptibility are assumed uniform.
 
-## Menjalankan
+## Running
 
-Tidak perlu build maupun dependensi. Cukup buka `index.html` di browser, atau jalankan server lokal:
+No build step or dependencies. Just open `index.html` in a browser, or run a local server:
 
 ```bash
 python -m http.server 8765
 ```
 
-lalu buka http://localhost:8765.
+then open http://localhost:8765.
 
-**Pintasan keyboard:** `1`–`4` untuk alat, `T`/`G`/`M` untuk tampilan, `R` untuk hujan. Klik kanan atau Shift membalik fungsi alat.
+**Keyboard shortcuts:** `1`–`4` for tools, `T`/`G`/`M` for views, `R` for rain. Right-click or Shift reverses the tool.
 
-## Struktur
+## Structure
 
 ```
-index.html        halaman & kontrol
-style.css         tema terang/gelap
-js/fft.js         FFT radix-2 1D/2D
-js/dem.js         unduh & mosaik DEM, dipol geomagnet
-js/basemap.js     peta asli (Esri / OSM / OpenTopoMap) untuk perbandingan
-js/inversion.js   skenario basement tersembunyi & derau
-js/terrain.js     preset medan & longsor
+index.html        page & controls
+style.css         light/dark theme
+js/i18n.js        bilingual UI text (EN / ID)
+js/fft.js         radix-2 1D/2D FFT
+js/dem.js         DEM download & mosaic, geomagnetic dipole
+js/basemap.js     real maps (Esri / OSM / OpenTopoMap) for comparison
+js/inversion.js   hidden-basement scenarios & noise
+js/terrain.js     terrain presets & landslides
 js/water.js       virtual pipe model
-js/potential.js   deret Parker + magnetik
-js/render.js      peta warna, hillshade, marching squares
-js/main.js        loop simulasi & interaksi
+js/potential.js   Parker series + magnetics
+js/render.js      colour maps, hillshade, marching squares
+js/main.js        simulation loop & interaction
 ```
 
-## Referensi
+## References
 
 - Oldenburg, D. W. (1974). The inversion and interpretation of gravity anomalies. *Geophysics*, 39(4), 526–536.
 - Parker, R. L. (1973). The rapid calculation of potential anomalies. *Geophys. J. R. Astr. Soc.*, 31, 447–455.
 - Blakely, R. J. (1995). *Potential Theory in Gravity and Magnetic Applications*. Cambridge University Press.
 - O'Brien, J. F., & Hodgins, J. K. (1995). Dynamic simulation of splashing fluids. *Computer Animation '95*.
 - Mei, X., Decaudin, P., & Hu, B.-G. (2007). Fast hydraulic erosion simulation and visualization on GPU. *Pacific Graphics*.
-- Kreylos, O. dkk. *Augmented Reality Sandbox*, UC Davis KeckCAVES.
-- Data elevasi: AWS Terrain Tiles (Mapzen/Tilezen), dari SRTM, GMTED2010, ETOPO1, dan sumber lain.
-- Peta: citra Esri World Imagery (Esri, Maxar, Earthstar Geographics); © OpenStreetMap contributors; © OpenTopoMap (CC-BY-SA). Atribusi tampil di peta saat lapisan aktif.
+- Kreylos, O. et al. *Augmented Reality Sandbox*, UC Davis KeckCAVES.
+- Elevation data: AWS Terrain Tiles (Mapzen/Tilezen), from SRTM, GMTED2010, ETOPO1, and other sources.
+- Maps: Esri World Imagery (Esri, Maxar, Earthstar Geographics); © OpenStreetMap contributors; © OpenTopoMap (CC-BY-SA). Attribution is shown on the map when a layer is active.

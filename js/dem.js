@@ -37,7 +37,7 @@
     const tx0 = Math.floor(tl.x / TILE), tx1 = Math.floor(br.x / TILE);
     const ty0 = Math.floor(tl.y / TILE), ty1 = Math.floor(br.y / TILE);
     const nx = tx1 - tx0 + 1, ny = ty1 - ty0 + 1;
-    if (nx * ny > 25) throw new Error('area terlalu luas');
+    if (nx * ny > 25) throw new Error(SB.t ? SB.t('err.area') : 'area too large');
     const W = nx * TILE, H = ny * TILE, m = new Float32Array(W * H);
     const jobs = [];
     for (let j = 0; j < ny; j++) {

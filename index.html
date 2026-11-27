@@ -1,32 +1,38 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sandbox Virtual</title>
-  <meta name="description" content="Kotak pasir virtual: bentuk medan, alirkan air, dan lihat anomali gravitasi serta magnetik yang dihasilkannya secara real-time.">
-  <link rel="stylesheet" href="style.css">
+  <title>Virtual Geophysics Sandbox</title>
+  <meta name="description" content="Virtual sandbox: sculpt terrain, let water flow, and watch the gravity and magnetic anomalies it produces in real time.">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="top">
-    <h1>Sandbox Virtual</h1>
-    <p class="sub">Bentuk medan seluas 20 × 20 km, alirkan air, lalu lihat anomali gravitasi dan magnetik yang dihasilkan medan itu, langsung saat kamu menggambar.</p>
+    <div class="top-row">
+      <h1 data-i18n="top.title">Virtual Geophysics Sandbox</h1>
+      <div class="seg lang" id="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button data-lang="en" lang="en" title="English">EN</button>
+        <button data-lang="id" lang="id" title="Bahasa Indonesia">ID</button>
+      </div>
+    </div>
+    <p class="sub" data-i18n="top.sub">Sculpt a 20 × 20 km terrain, let water flow, and watch the gravity and magnetic anomalies that terrain produces, live as you draw.</p>
   </header>
 
   <main class="layout">
-    <section class="stage" aria-label="Peta dan profil">
+    <section class="stage" aria-label="Map and profile" data-i18n-attr="aria-label:aria.stage">
       <div class="map-wrap">
-        <canvas id="map" aria-label="Peta medan. Klik dan seret untuk membentuk medan."></canvas>
+        <canvas id="map" aria-label="Terrain map. Click and drag to sculpt the terrain." data-i18n-attr="aria-label:aria.map"></canvas>
         <div class="hud" id="hud">
-          <span id="hud-loc">Medan buatan</span>
-          <span id="hud-mode">Topografi</span>
-          <span class="hud-z">bidang ukur <b id="hud-z">–</b></span>
+          <span id="hud-loc">Synthetic terrain</span>
+          <span id="hud-mode">Topography</span>
+          <span class="hud-z"><span data-i18n="hud.plane">survey plane</span> <b id="hud-z">–</b></span>
         </div>
         <div class="map-attr" id="map-attr" hidden></div>
       </div>
 
       <div class="legend">
-        <span class="lg-title" id="lg-title">Elevasi</span>
+        <span class="lg-title" id="lg-title">Elevation</span>
         <div class="lg-bar">
           <canvas id="colorbar"></canvas>
           <div class="lg-ticks"><span id="lg-min"></span><span id="lg-mid"></span><span id="lg-max"></span></div>
@@ -35,90 +41,90 @@
 
       <div class="card profile-card">
         <div class="card-head">
-          <h2>Profil barat–timur</h2>
+          <h2 data-i18n="prof.title">West–east profile</h2>
           <span class="muted" id="profile-y"></span>
         </div>
         <canvas id="profile"></canvas>
         <div class="profile-key">
-          <span><i class="sw sw-ground"></i><span id="pk-ground">Tanah</span></span>
-          <span><i class="sw sw-water"></i><span id="pk-water">Air</span></span>
+          <span><i class="sw sw-ground"></i><span id="pk-ground">Ground</span></span>
+          <span><i class="sw sw-water"></i><span id="pk-water">Water</span></span>
           <span><i class="sw sw-grav"></i><span id="pk-g">Δg</span></span>
           <span><i class="sw sw-mag"></i><span id="pk-t">ΔT</span></span>
         </div>
       </div>
     </section>
 
-    <aside class="panel" aria-label="Kontrol">
+    <aside class="panel" aria-label="Controls" data-i18n-attr="aria-label:aria.panel">
       <div class="group">
-        <h2>Tampilan</h2>
+        <h2 data-i18n="h.view">View</h2>
         <div class="seg" id="mode" role="group">
-          <button data-mode="topo" title="T">Topografi</button>
-          <button data-mode="grav" title="G">Gravitasi</button>
-          <button data-mode="mag" title="M">Magnetik</button>
+          <button data-mode="topo" title="T" data-i18n="mode.topo">Topography</button>
+          <button data-mode="grav" title="G" data-i18n="mode.grav">Gravity</button>
+          <button data-mode="mag" title="M" data-i18n="mode.mag">Magnetic</button>
         </div>
       </div>
 
       <div class="group group-inv">
-        <h2>Tantangan inversi</h2>
+        <h2 data-i18n="h.inv">Inversion challenge</h2>
         <div id="inv-setup">
-          <p class="hint">Ada batuan dasar (basement) tersembunyi di bawah sedimen. Kamu hanya melihat anomali Δg-nya. Tebak bentuknya dengan kuas, atau jalankan inversi otomatis.</p>
-          <select id="inv-scn" aria-label="Skenario" class="mt">
-            <option value="random">Skenario acak</option>
-            <option value="basin">Cekungan sedimen</option>
-            <option value="graben">Graben (sesar normal)</option>
-            <option value="dome">Kubah intrusi</option>
-            <option value="fractal">Relief acak</option>
+          <p class="hint" data-i18n="inv.hint">A basement rock surface is hidden beneath sediment. You only see its Δg anomaly. Guess its shape with the brush, or run the automatic inversion.</p>
+          <select id="inv-scn" aria-label="Scenario" data-i18n-attr="aria-label:aria.scn" class="mt">
+            <option value="random" data-i18n="scn.random">Random scenario</option>
+            <option value="basin" data-i18n="scn.basin">Sedimentary basin</option>
+            <option value="graben" data-i18n="scn.graben">Graben (normal faults)</option>
+            <option value="dome" data-i18n="scn.dome">Intrusive dome</option>
+            <option value="fractal" data-i18n="scn.fractal">Random relief</option>
           </select>
-          <label class="slider"><span>Derau data <output id="o-inv-noise"></output></span>
+          <label class="slider"><span><span data-i18n="inv.noise">Data noise</span> <output id="o-inv-noise"></output></span>
             <input type="range" id="inv-noise" min="0" max="100" step="5" value="20"></label>
-          <button id="btn-inv-start" class="wide primary">Mulai tantangan</button>
+          <button id="btn-inv-start" class="wide primary" data-i18n="inv.start">Start challenge</button>
         </div>
         <div id="inv-play" hidden>
           <div class="seg seg-4" id="inv-view" role="group">
-            <button data-v="obs">Data</button>
-            <button data-v="pred">Model</button>
-            <button data-v="resid">Residu</button>
-            <button data-v="model">Relief</button>
+            <button data-v="obs" data-i18n="inv.v.obs">Data</button>
+            <button data-v="pred" data-i18n="inv.v.pred">Model</button>
+            <button data-v="resid" data-i18n="inv.v.resid">Residual</button>
+            <button data-v="model" data-i18n="inv.v.model">Relief</button>
           </div>
           <div class="seg seg-2 mt" id="inv-view2" role="group" hidden>
-            <button data-v="truth">Jawaban</button>
-            <button data-v="error">Galat</button>
+            <button data-v="truth" data-i18n="inv.v.truth">Answer</button>
+            <button data-v="error" data-i18n="inv.v.error">Error</button>
           </div>
           <dl class="readout mt">
-            <dt>RMS residu</dt><dd id="inv-rms">–</dd>
-            <dt>Derau data</dt><dd id="inv-sig">–</dd>
-            <dt>Kecocokan</dt><dd id="inv-fit">–</dd>
-            <dt>Iterasi</dt><dd id="inv-iter">0</dd>
-            <dt id="inv-err-k" hidden>Galat model</dt><dd id="inv-err" hidden>–</dd>
+            <dt data-i18n="inv.rms">RMS residual</dt><dd id="inv-rms">–</dd>
+            <dt data-i18n="inv.noise">Data noise</dt><dd id="inv-sig">–</dd>
+            <dt data-i18n="inv.fit">Fit</dt><dd id="inv-fit">–</dd>
+            <dt data-i18n="inv.iter">Iterations</dt><dd id="inv-iter">0</dd>
+            <dt id="inv-err-k" hidden data-i18n="inv.err">Model error</dt><dd id="inv-err" hidden>–</dd>
           </dl>
-          <label class="slider"><span>Δρ asumsi <output id="o-inv-drho"></output></span>
+          <label class="slider"><span><span data-i18n="inv.drho">Assumed Δρ</span> <output id="o-inv-drho"></output></span>
             <input type="range" id="inv-drho" min="100" max="800" step="10" value="400"></label>
-          <label class="slider"><span>Filter λ minimum <output id="o-inv-lam"></output></span>
+          <label class="slider"><span><span data-i18n="inv.lam">Minimum filter λ</span> <output id="o-inv-lam"></output></span>
             <input type="range" id="inv-lam" min="1000" max="8000" step="250" value="3000"></label>
           <div class="btn-row">
-            <button id="btn-inv-auto">Inversi otomatis</button>
-            <button id="btn-inv-reset">Ulang model</button>
-            <button id="btn-inv-reveal">Ungkap jawaban</button>
-            <button id="btn-inv-exit">Selesai</button>
+            <button id="btn-inv-auto">Auto inversion</button>
+            <button id="btn-inv-reset" data-i18n="inv.reset">Reset model</button>
+            <button id="btn-inv-reveal" data-i18n="inv.reveal">Reveal answer</button>
+            <button id="btn-inv-exit" data-i18n="inv.exit">Done</button>
           </div>
           <p class="status" id="inv-status"></p>
         </div>
       </div>
 
       <div class="group">
-        <h2>Lokasi nyata (DEM)</h2>
-        <select id="loc-preset" aria-label="Pilih lokasi">
-          <option value="">Pilih lokasi…</option>
-          <optgroup label="Jawa Timur">
+        <h2 data-i18n="h.dem">Real location (DEM)</h2>
+        <select id="loc-preset" aria-label="Choose a location" data-i18n-attr="aria-label:aria.loc">
+          <option value="" data-i18n="loc.pick">Choose a location…</option>
+          <optgroup label="East Java" data-i18n-attr="label:loc.ejava">
             <option value="-7.942,112.953">Bromo–Tengger</option>
             <option value="-8.108,112.922">Semeru</option>
             <option value="-7.93,112.308">Kelud</option>
             <option value="-7.74,112.58">Arjuno–Welirang</option>
             <option value="-8.058,114.242">Ijen</option>
-            <option value="-8.15,114.42">Selat Bali</option>
-            <option value="-8.4,112.68">Pantai Malang Selatan</option>
+            <option value="-8.15,114.42" data-i18n="loc.balistrait">Bali Strait</option>
+            <option value="-8.4,112.68" data-i18n="loc.malang">South Malang coast</option>
           </optgroup>
-          <optgroup label="Lainnya">
+          <optgroup label="Elsewhere" data-i18n-attr="label:loc.other">
             <option value="-7.54,110.446">Merapi</option>
             <option value="-6.102,105.423">Anak Krakatau</option>
             <option value="-8.247,117.993">Tambora</option>
@@ -126,142 +132,143 @@
           </optgroup>
         </select>
         <div class="coord-row">
-          <label>Lintang <small>°</small><input type="number" id="lat" step="0.001" min="-85" max="85" placeholder="-7.942"></label>
-          <label>Bujur <small>°</small><input type="number" id="lon" step="0.001" min="-180" max="180" placeholder="112.953"></label>
+          <label><span data-i18n="loc.lat">Latitude</span> <small>°</small><input type="number" id="lat" step="0.001" min="-85" max="85" placeholder="-7.942"></label>
+          <label><span data-i18n="loc.lon">Longitude</span> <small>°</small><input type="number" id="lon" step="0.001" min="-180" max="180" placeholder="112.953"></label>
         </div>
-        <label class="check"><input type="checkbox" id="chk-geo" checked> Sesuaikan I &amp; D dengan lokasi</label>
-        <button id="btn-dem" class="wide primary">Muat DEM 20 × 20 km</button>
+        <label class="check"><input type="checkbox" id="chk-geo" checked> <span data-i18n="loc.geo">Match I &amp; D to location</span></label>
+        <button id="btn-dem" class="wide primary" data-i18n="loc.load">Load 20 × 20 km DEM</button>
         <p class="status" id="dem-status" role="status" aria-live="polite"></p>
       </div>
 
       <div class="group">
-        <h2>Peta asli</h2>
+        <h2 data-i18n="h.bm">Real map</h2>
         <div class="seg" id="overlay" role="group">
-          <button data-ov="off">Mati</button>
-          <button data-ov="blend">Tumpang</button>
-          <button data-ov="split">Belah</button>
+          <button data-ov="off" data-i18n="ov.off">Off</button>
+          <button data-ov="blend" data-i18n="ov.blend">Overlay</button>
+          <button data-ov="split" data-i18n="ov.split">Split</button>
         </div>
-        <select id="basemap-src" aria-label="Sumber peta" class="mt">
-          <option value="esri">Citra satelit (Esri)</option>
+        <select id="basemap-src" aria-label="Map source" data-i18n-attr="aria-label:aria.bm" class="mt">
+          <option value="esri" data-i18n="bm.esri">Satellite imagery (Esri)</option>
           <option value="osm">OpenStreetMap</option>
           <option value="topo">OpenTopoMap</option>
         </select>
-        <label class="slider"><span><span id="ov-label">Kepekatan</span> <output id="o-ov"></output></span>
+        <label class="slider"><span><span id="ov-label">Opacity</span> <output id="o-ov"></output></span>
           <input type="range" id="ov" min="0" max="100" value="60"></label>
         <p class="status" id="bm-status"></p>
       </div>
 
       <div class="group">
-        <h2>Laut</h2>
-        <label class="check"><input type="checkbox" id="chk-sea" checked> Aktifkan laut</label>
-        <label class="slider"><span>Muka laut <output id="o-sea"></output></span>
+        <h2 data-i18n="h.sea">Sea</h2>
+        <label class="check"><input type="checkbox" id="chk-sea" checked> <span data-i18n="sea.on">Enable sea</span></label>
+        <label class="slider"><span><span data-i18n="sea.level">Sea level</span> <output id="o-sea"></output></span>
           <input type="range" id="sea" min="-200" max="400" step="5" value="0"></label>
-        <p class="hint">Daerah di bawah muka laut yang terhubung ke tepi peta otomatis tergenang. Massa air laut (1.030 kg/m³) ikut dihitung pada Δg.</p>
+        <p class="hint" data-i18n="sea.hint">Areas below sea level that connect to the map edge flood automatically. Seawater mass (1,030 kg/m³) is included in Δg.</p>
       </div>
 
       <div class="group">
-        <h2>Alat</h2>
+        <h2 data-i18n="h.tools">Tools</h2>
         <div class="tools" id="tools" role="group">
-          <button data-tool="raise"><kbd>1</kbd>Tinggikan</button>
-          <button data-tool="lower"><kbd>2</kbd>Gali</button>
-          <button data-tool="smooth"><kbd>3</kbd>Haluskan</button>
-          <button data-tool="water"><kbd>4</kbd>Tuang air</button>
+          <button data-tool="raise"><kbd>1</kbd><span data-i18n="tool.raise">Raise</span></button>
+          <button data-tool="lower"><kbd>2</kbd><span data-i18n="tool.lower">Dig</span></button>
+          <button data-tool="smooth"><kbd>3</kbd><span data-i18n="tool.smooth">Smooth</span></button>
+          <button data-tool="water"><kbd>4</kbd><span data-i18n="tool.water">Pour water</span></button>
         </div>
-        <p class="hint">Klik kanan atau tahan Shift untuk kebalikannya.</p>
-        <label class="slider"><span>Diameter kuas <output id="o-size"></output></span>
+        <p class="hint" data-i18n="tool.hint">Right-click or hold Shift for the opposite.</p>
+        <label class="slider"><span><span data-i18n="tool.size">Brush diameter</span> <output id="o-size"></output></span>
           <input type="range" id="size" min="3" max="40" value="12"></label>
-        <label class="slider"><span>Kekuatan <output id="o-strength"></output></span>
+        <label class="slider"><span><span data-i18n="tool.strength">Strength</span> <output id="o-strength"></output></span>
           <input type="range" id="strength" min="5" max="100" value="50"></label>
       </div>
 
       <div class="group">
-        <h2>Simulasi</h2>
-        <label class="check"><input type="checkbox" id="chk-contours" checked> Garis kontur</label>
-        <label class="check"><input type="checkbox" id="chk-repose" checked> Longsor (sudut diam 35°)</label>
-        <label class="check"><input type="checkbox" id="chk-rain"> Hujan merata <kbd>R</kbd></label>
+        <h2 data-i18n="h.sim">Simulation</h2>
+        <label class="check"><input type="checkbox" id="chk-contours" checked> <span data-i18n="sim.contours">Contour lines</span></label>
+        <label class="check"><input type="checkbox" id="chk-repose" checked> <span data-i18n="sim.repose">Landslides (35° angle of repose)</span></label>
+        <label class="check"><input type="checkbox" id="chk-rain"> <span data-i18n="sim.rain">Uniform rain</span> <kbd>R</kbd></label>
         <div class="btn-row">
-          <button data-terrain="random">Medan acak</button>
-          <button data-terrain="volcano">Gunung api</button>
-          <button data-terrain="flat">Datar</button>
-          <button id="btn-dry">Keringkan</button>
+          <button data-terrain="random" data-i18n="sim.random">Random terrain</button>
+          <button data-terrain="volcano" data-i18n="sim.volcano">Volcano</button>
+          <button data-terrain="flat" data-i18n="sim.flat">Flat</button>
+          <button id="btn-dry" data-i18n="sim.dry">Dry out</button>
         </div>
       </div>
 
       <div class="group">
-        <h2>Di titik kursor</h2>
+        <h2 data-i18n="h.cursor">At cursor</h2>
         <dl class="readout">
-          <dt id="ro-pos-k">Posisi (x, y)</dt><dd id="ro-pos">–</dd>
-          <dt id="ro-h-k">Elevasi</dt><dd id="ro-h">–</dd>
-          <dt id="ro-w-k">Kedalaman air</dt><dd id="ro-w">–</dd>
+          <dt id="ro-pos-k">Position (x, y)</dt><dd id="ro-pos">–</dd>
+          <dt id="ro-h-k">Elevation</dt><dd id="ro-h">–</dd>
+          <dt id="ro-w-k">Water depth</dt><dd id="ro-w">–</dd>
           <dt id="ro-g-k">Δg</dt><dd id="ro-g">–</dd>
           <dt id="ro-t-k">ΔT</dt><dd id="ro-t">–</dd>
-          <dt id="ro-vol-k">Volume air</dt><dd id="ro-vol">–</dd>
+          <dt id="ro-vol-k">Water volume</dt><dd id="ro-vol">–</dd>
         </dl>
       </div>
 
       <details class="group" id="params">
-        <summary><h2>Parameter fisik</h2></summary>
+        <summary><h2 data-i18n="h.params">Physical parameters</h2></summary>
         <div class="param-grid">
-          <label>Densitas ρ <small>kg/m³</small><input type="number" name="rho" step="10" min="1000" max="3500"></label>
-          <label>Suseptibilitas χ <small>SI</small><input type="number" name="chi" step="0.001" min="0" max="1"></label>
-          <label>Medan utama F <small>nT</small><input type="number" name="F" step="100" min="20000" max="70000"></label>
-          <label>Inklinasi I <small>°</small><input type="number" name="inc" step="1" min="-90" max="90"></label>
-          <label>Deklinasi D <small>°</small><input type="number" name="dec" step="1" min="-180" max="180"></label>
-          <label>Tinggi di atas puncak <small>m</small><input type="number" name="clearance" step="10" min="10" max="2000"></label>
+          <label><span data-i18n="p.rho">Density ρ</span> <small>kg/m³</small><input type="number" name="rho" step="10" min="1000" max="3500"></label>
+          <label><span data-i18n="p.chi">Susceptibility χ</span> <small>SI</small><input type="number" name="chi" step="0.001" min="0" max="1"></label>
+          <label><span data-i18n="p.F">Main field F</span> <small>nT</small><input type="number" name="F" step="100" min="20000" max="70000"></label>
+          <label><span data-i18n="p.inc">Inclination I</span> <small>°</small><input type="number" name="inc" step="1" min="-90" max="90"></label>
+          <label><span data-i18n="p.dec">Declination D</span> <small>°</small><input type="number" name="dec" step="1" min="-180" max="180"></label>
+          <label><span data-i18n="p.clr">Height above peak</span> <small>m</small><input type="number" name="clearance" step="10" min="10" max="2000"></label>
         </div>
-        <button id="btn-jatim" class="wide">Pakai medan geomagnet Jawa Timur</button>
+        <button id="btn-jatim" class="wide" data-i18n="p.jatim">Use East Java geomagnetic field</button>
       </details>
     </aside>
   </main>
 
   <section class="about">
-    <h2>Cara kerjanya</h2>
+    <h2 data-i18n="about.title">How it works</h2>
     <div class="about-grid">
       <article>
-        <h3>Pasir &amp; longsor</h3>
-        <p>Medan disimpan sebagai grid elevasi 256 × 256 (Δx ≈ 78 m). Kuas menambah atau mengurangi tinggi dengan bobot Gaussian. Kalau beda tinggi dua sel tetangga melebihi <code>tan 35° · Δx</code>, sebagian massa berpindah ke sel yang lebih rendah. Ini automata seluler untuk material granular.</p>
+        <h3 data-i18n="about.sand.h">Sand &amp; landslides</h3>
+        <p data-i18n-html="about.sand"></p>
       </article>
       <article>
-        <h3>Aliran air</h3>
-        <p>Air disimulasikan dengan <em>virtual pipe model</em>, pendekatan persamaan air dangkal. Tiap sel punya empat pipa yang fluksnya dipercepat oleh beda muka air, <code>f ← f + Δt·g·A·Δh / l</code>. Fluks dibatasi supaya air tidak pernah negatif, dan volume tetap kekal.</p>
+        <h3 data-i18n="about.water.h">Water flow</h3>
+        <p data-i18n-html="about.water"></p>
       </article>
       <article>
-        <h3>Gravitasi</h3>
-        <p>Efek massa topografi dihitung dengan deret Parker (1973), empat suku, memakai FFT:</p>
+        <h3 data-i18n="about.grav.h">Gravity</h3>
+        <p data-i18n="about.grav1"></p>
         <p class="eq">ℱ[Δg] = 2πGρ e<sup>−|k|d</sup> Σ<sub>n</sub> |k|<sup>n−1</sup>/n! · ℱ[h′<sup>n</sup>]</p>
-        <p>Bidang ukur berada di atas puncak tertinggi, seperti survei udara pada ketinggian konstan, supaya deretnya konvergen.</p>
+        <p data-i18n="about.grav2"></p>
       </article>
       <article>
-        <h3>Magnetik</h3>
-        <p>Medan dianggap termagnetisasi induksi secara seragam, M = χF/μ₀. Anomali total-field diturunkan dari gravitasi lewat relasi Poisson:</p>
+        <h3 data-i18n="about.mag.h">Magnetics</h3>
+        <p data-i18n="about.mag1"></p>
         <p class="eq">ℱ[ΔT] = (χF/4π) · Θ² · |k| · ℱ[Δg]/(Gρ)</p>
-        <p>Faktor arah Θ bergantung pada inklinasi dan deklinasi. Itu sebabnya anomali di lintang rendah tampak sebagai pasangan positif–negatif, bukan satu puncak.</p>
+        <p data-i18n="about.mag2"></p>
       </article>
     </div>
     <div class="about-grid about-grid-2">
       <article>
-        <h3>DEM nyata &amp; laut</h3>
-        <p>Data elevasi diambil dari tile Terrarium (zoom 12, sekitar 38 m/piksel), dimosaik, lalu di-resample ke grid lokal 20 × 20 km di sekitar koordinat yang dipilih. Laut adalah sel di bawah muka laut yang terhubung ke tepi peta (flood-fill). Muka airnya dijaga tetap, sehingga sungai bisa bermuara dan daratan rendah tergenang saat muka laut naik.</p>
-        <p>Untuk gravitasi, kolom air laut diubah menjadi topografi setara-batuan, <code>h + (ρ<sub>laut</sub>/ρ)·d</code>. Untuk magnetik, air laut dianggap tidak magnetik.</p>
+        <h3 data-i18n="about.dem.h">Real DEM &amp; sea</h3>
+        <p data-i18n="about.dem1"></p>
+        <p data-i18n-html="about.dem2"></p>
       </article>
       <article>
-        <h3>Arah medan geomagnet</h3>
-        <p>Inklinasi dan deklinasi diperkirakan dari koordinat memakai dipol miring (kutub geomagnet IGRF 2025 ≈ 80,8°LU, 72,7°BB), dengan <code>tan I = 2 tan φ<sub>m</sub></code>. Di Jawa hasilnya mendekati IGRF penuh (I ≈ −31°, D ≈ 1°). Di tempat lain bisa meleset beberapa derajat, dan F tetap perlu diisi manual.</p>
-        <p>Medan potensial dihitung dengan padding cermin supaya FFT tidak melihat loncatan di tepi peta.</p>
+        <h3 data-i18n="about.geo.h">Geomagnetic field direction</h3>
+        <p data-i18n-html="about.geo1"></p>
+        <p data-i18n="about.geo2"></p>
       </article>
     </div>
-    <p class="limits"><b>Batasan:</b> padding cermin mengurangi efek tepi tapi tidak menghilangkannya. Massa air danau dan magnetisasi remanen tidak dihitung, dan densitas serta suseptibilitas dianggap seragam.</p>
-    <p class="limits"><b>Data elevasi:</b> AWS Terrain Tiles (Mapzen/Tilezen), dari SRTM, GMTED2010, ETOPO1, dan sumber lain.</p>
+    <p class="limits" data-i18n-html="about.limits"></p>
+    <p class="limits" data-i18n-html="about.data"></p>
   </section>
 
-  <script src="js/fft.js"></script>
-  <script src="js/dem.js"></script>
-  <script src="js/basemap.js"></script>
-  <script src="js/inversion.js"></script>
-  <script src="js/terrain.js"></script>
-  <script src="js/water.js"></script>
-  <script src="js/potential.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/fft.js?v=2"></script>
+  <script src="js/dem.js?v=2"></script>
+  <script src="js/basemap.js?v=2"></script>
+  <script src="js/inversion.js?v=2"></script>
+  <script src="js/terrain.js?v=2"></script>
+  <script src="js/water.js?v=2"></script>
+  <script src="js/potential.js?v=2"></script>
+  <script src="js/render.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
