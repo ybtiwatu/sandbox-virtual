@@ -1,6 +1,6 @@
 # Sandbox Virtual
 
-> **🌋 Coba langsung:** `https://<username-github>.github.io/sandbox-virtual/` · contoh lokasi: [Bromo–Tengger](https://<username-github>.github.io/sandbox-virtual/#lat=-7.942&lon=112.953)
+> **🌋 Coba langsung:** `https://ybtiwatu.github.io/sandbox-virtual/` · contoh lokasi: [Bromo–Tengger](https://ybtiwatu.github.io/sandbox-virtual/#lat=-7.942&lon=112.953)
 
 <!-- Ganti dua baris di bawah dengan screenshot sendiri: docs/topografi.png dan docs/gravitasi.png -->
 <!-- ![Topografi Bromo–Tengger](docs/topografi.png) ![Anomali gravitasi](docs/gravitasi.png) -->
