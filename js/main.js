@@ -415,7 +415,7 @@
     const X = (x) => pl + ((x + 0.5) / N) * pw;
     const Y = (z) => pt + (ph * (zmax - z)) / (zmax - zmin);
 
-    pctx.font = `${11 * dpr}px system-ui, sans-serif`;
+    pctx.font = `${11 * dpr}px "Barlow", system-ui, sans-serif`;
     pctx.fillStyle = cssVars.muted; pctx.strokeStyle = cssVars.line; pctx.lineWidth = dpr;
     pctx.textAlign = 'right'; pctx.textBaseline = 'middle';
     for (const z of [0, 1250, 2500]) {
@@ -472,7 +472,7 @@
     const X = (x) => pl + ((x + 0.5) / N) * pw;
     const Y = (z) => pt + (ph * (zmax - z)) / (zmax - zmin);
 
-    pctx.font = `${11 * dpr}px system-ui, sans-serif`;
+    pctx.font = `${11 * dpr}px "Barlow", system-ui, sans-serif`;
     pctx.fillStyle = cssVars.muted; pctx.strokeStyle = cssVars.line; pctx.lineWidth = dpr;
     pctx.textAlign = 'right'; pctx.textBaseline = 'middle';
     for (let k = 0; k <= 2; k++) {
